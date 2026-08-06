@@ -3,7 +3,6 @@ package enterprise
 import (
 	"FinalProjectPart2/models"
 	"context"
-	"errors"
 	"sync"
 	"time"
 )
@@ -78,22 +77,22 @@ func (e *Enterprise) removeMinerByID(id string) {
 }
 
 // 8. Делаем метод для найма Шахтера
-func (e *Enterprise) HRMiner(Class string) error {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	miner, err := models.NewMiner(Class)
-	if err != nil {
-		return errors.New("Ошибка, не удалось определить класс шахтера")
+// func (e *Enterprise) HRMiner(Class string) error {
+// 	e.mu.Lock()
+// 	defer e.mu.Unlock()
+// 	miner, err := models.NewMiner(Class)
+// 	if err != nil {
+// 		return errors.New("Ошибка, не удалось определить класс шахтера")
 
-	}
-	if e.balance < miner.Price() {
-		return errors.New("Ошибка, недостаточно денег для покупки шахтера")
+// 	}
+// 	if e.balance < miner.Price() {
+// 		return errors.New("Ошибка, недостаточно денег для покупки шахтера")
 
-	}
-	e.balance -= miner.Price()
-	e.miners = append(e.miners, miner)
-	e.howManyMiners[Class]++
-	go miner.Run(e.ctx)
-	return nil
+// 	}
+// 	e.balance -= miner.Price()
+// 	e.miners = append(e.miners, miner)
+// 	e.howManyMiners[Class]++
+// 	go miner.Run(e.ctx)
+// 	return nil
 
-}
+// }
